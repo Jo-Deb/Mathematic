@@ -3,11 +3,12 @@ liste_PNK =: 3 : '(((],1:) $ ]) ,. }.@:i.@:(+&1)) y'
 testCondition =: 4 : '(1*((x=y)+.(y=1))) + (2*((y=0)+.(y>x))) + 3*((x>y)*.(y>1)) '
 getElement =: 4 : '((< (x-1),(y-1)) { res) + ((<(x-y),y) { res)'
 agenda =: 4 : 'x (0:`1:`0:`getElement@.testCondition) y'"(0,0)
-pnFirst =: 3 : '((0&{ - 1:) agenda (1&{ - 1:)) y'"1
-pnSecond =: 3 : '((0&{ - 1&{) agenda (1&{)) y'"1
+pnFirst =: 3 : 'x: (((0&{) - 1:) agenda ((1&{) - 1:)) y'"1
+pnSecond =: 3 : 'x: (((0&{) - (1&{)) agenda (1&{)) y'"1
 partition =: 3 : 0
     t =. liste_PNK y
-    r =. y ,(+/,]) (0:`1:`0:`getElement@.testCondition)/"1 t
+    NB. r =. y ,(+/,]) (0:`1:`0:`getElement@.testCondition)/"1 t
+    res =: res, (+/,]) (pnFirst + pnSecond)"1 t
 )
 NB. Je mets ici bas les commentaires du code
 NB. res : initialisation du tableau qui va contenir toutes les valeurs p(n,k) 
