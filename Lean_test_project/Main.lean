@@ -57,6 +57,36 @@ def Prod.switch {α β : Type} (pair : α × β) : β × α := {fst := pair.snd,
 def fives : String × Int := ("cinq", 5)
 #eval fives.switch
 /-Rewrite the PetName example to use a custom datatype and compare it to the version that uses Sum-/
-def PetName : Type := Sum String String
+/-def PetName : Type := Sum String String
 def animals : List PetName := [Sum.inl "Spot", Sum.inr "Tiger", Sum.inl "Fifi", Sum.inl "Rex", Sum.inr "Floof"]
 #eval animals.lastElement PetName
+inductive PetName (α : Type) : Type where
+  | dog : α -> PetName α
+  | cat : α -> PetName α
+-/
+inductive PetName : Type where
+  | dog : String -> PetName
+  | cat : String -> PetName
+
+/-write a function zip that combines two lists into a list of pairs. The resulting list should
+be as long as the shortest input list. Start the definition with-/
+def zip {α β : Type} (xs : List α) (ys : List β) : List (α × β) := match xs with
+  | [] => []
+  | x :: xs' =>
+    match ys with
+    | [] => []
+    | y :: ys' => (x, y) :: zip xs' ys'
+
+def ListeNs : List String := ["un", "deux", "trois", "quatre", "cinq"]
+def ListeNn : List Nat := [1, 2, 3, 4, 5]
+#eval zip ( []: List Nat) ListeNs
+#eval zip ListeNn ListeNs
+#eval zip ListeNn ([] : List Int)
+/-Write a polymorphic function take that returns the first n entries in a list, where n is a Nat.
+If the list contains fewer than n entries then the resulting list should be the entire input list.-/
+def take {α : Type} (n : Nat) (xs : List α) : List α := match n with
+  | 0 => List.nil
+  | k + 1 =>
+    match xs with
+    | [] => List.nil
+    | y::ys => y::take k ys

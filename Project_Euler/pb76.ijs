@@ -4,6 +4,12 @@ sortDesc =: 3 : 'y \: y'    NB. trie dans l'ordre décroissant
 NB. récupère la fin de la liste x à partir de index(y)+1
 endList =: 4 : ' ((1: + i.&y) }. ]) x' 
 
+NB. retire la ligne (0,0) du tableau y et retourne le résultat
+randr =: 3 : 0
+    arg =. ( {: $y) $ 0
+    ( ( (i.@:#) -. i.&arg ) { ]) y
+)
+
 main0 =: 3 : 0
     NB. si y = 5 par exemple, retourne le tableau 4 1; 3 2. 
     NB. Si y = 6 retourne le tableau 5 1, 4 2, 3 3
@@ -22,6 +28,7 @@ main1 =: 3 : 0
     taq     =:  ((<. head%2) , #queue) $ queue
     NB. on s'arrange pour que queue soit toujours une liste
     res0    =:  sortDesc"(1) (main0 head),. taq 
+    res0    =:  ~.y,res0
 )
 
 main2 =: 4 : 0
